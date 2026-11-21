@@ -1,8 +1,12 @@
-_tasks: list[dict] = []
+from httpx import Client
 
-def init_tasks(tasks: list[dict]) -> None:
-    global _tasks
+_tasks: list[dict] = []
+_client: Client | None = None
+
+def init_tasks(tasks: list[dict], client: Client | None = None) -> None:
+    global _tasks, _client
     _tasks = tasks
+    _client = client
 
 def get_tasks() -> list[dict]:
     return _tasks
@@ -38,3 +42,18 @@ def get_help() -> str:
 1. help, которая выводит справку
 1. exit, которая позволяет выйти из приложения
 """
+
+def get_weather() -> str:
+    if _client is None:
+        raise RuntimeError("HTTP client is not initialized")
+
+    response = _client.get("/Moscow", params={"format": "j1", "lang": "ru"})
+    response.raise_for_status()
+    current = response.json()["current_condition"][0]
+
+    return (
+        f"Текущая погода в Москве: {current['temp_C']}°C\n"
+        f"Текущее описание погоды: {current['weatherDesc'][0]['value']}\n"
+        f"Влажность: {current['humidity']}%\n"
+        f"Скорость ветра: {current['windspeedKmph']} км/ч"
+    )

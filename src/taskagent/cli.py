@@ -1,4 +1,4 @@
-from .tasks import add_task, done_task, get_help, list_tasks
+from .tasks import add_task, done_task, get_help, get_weather, list_tasks
 
 
 def run() -> None:
@@ -16,6 +16,8 @@ def run() -> None:
                 done_task(index)
             elif command == "help":
                 print(get_help())
+            elif command == "weather":
+                print(get_weather())    
             elif command == "exit":
                 break
             else:
