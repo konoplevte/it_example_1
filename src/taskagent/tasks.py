@@ -3,16 +3,23 @@ from httpx import Client
 _tasks: list[dict] = []
 _client: Client | None = None
 
-def init_tasks(tasks: list[dict], client: Client | None = None) -> None:
+
+def init_tasks(
+    tasks: list[dict],
+    client: Client | None = None,
+) -> None:
     global _tasks, _client
     _tasks = tasks
     _client = client
 
+
 def get_tasks() -> list[dict]:
     return _tasks
 
+
 def add_task(name: str) -> None:
     _tasks.append({"name": name, "done": False})
+
 
 def list_tasks() -> str:
     result = ""
@@ -25,11 +32,13 @@ def list_tasks() -> str:
 def done_task(idx: int) -> None:
     _tasks[idx]["done"] = True
 
+
 def delete_task(idx: int) -> dict | None:
     try:
         return _tasks.pop(idx)
     except IndexError:
         return None
+
 
 def get_help() -> str:
     return """
@@ -42,6 +51,7 @@ def get_help() -> str:
 1. help, которая выводит справку
 1. exit, которая позволяет выйти из приложения
 """
+
 
 def get_weather() -> str:
     if _client is None:
