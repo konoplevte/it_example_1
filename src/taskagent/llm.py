@@ -6,14 +6,13 @@ class LLMClient:
     Класс для работы с LLM (Large Language Model) через OpenAI API.
     """
 
-    def __init__(self, api_key: str, base_url: str, model: str) -> None:
+    def __init__(self, client: OpenAI, model: str) -> None:
         """
         Инициализация клиента LLM.
-        :param api_key: API ключ для доступа к OpenAI API.
-        :param base_url: Базовый URL для OpenAI API.
+        :param client: Экземпляр OpenAI для взаимодействия с API.
         :param model: Название модели LLM.
         """
-        self._client = OpenAI(api_key=api_key, base_url=base_url, timeout=60.0)
+        self._client = client
         self._model = model
 
     def ask(self, messages: list) -> str:

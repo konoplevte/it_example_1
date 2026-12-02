@@ -3,6 +3,7 @@ from pathlib import Path
 
 from dotenv import load_dotenv
 from httpx import Client
+from openai import OpenAI
 
 from .chat import ChatSession
 from .cli import run
@@ -18,8 +19,8 @@ def main() -> None:
     base_url = os.environ["LLM_BASE_URL"]
     model = os.environ["LLM_MODEL"]
 
-    # Инициализация LLM клиента и сессии чата
-    llm_client = LLMClient(api_key=api_key, base_url=base_url, model=model)
+    openai_client = OpenAI(api_key=api_key, base_url=base_url, timeout=60.0)
+    llm_client = LLMClient(client=openai_client, model=model)
     chat_session = ChatSession(llm_client)
 
     with Client(base_url="https://wttr.in", timeout=10.0) as client:
