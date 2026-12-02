@@ -16,14 +16,14 @@ class LLMClient:
         self._client = OpenAI(api_key=api_key, base_url=base_url, timeout=60.0)
         self._model = model
 
-    def ask(self, prompt: str) -> str:
+    def ask(self, messages: list) -> str:
         """
         Метод ask отправляет запрос в LLM и возвращает ответ.
-        :param prompt: Строка с запросом, который нужно отправить в LLM.
+        :param messages: Список сообщений для отправки в LLM.
         :return: Строка с ответом от LLM.
         """
         response = self._client.chat.completions.create(
             model=self._model,
-            messages=[{"role": "user", "content": prompt}],
+            messages=messages,
         )
         return response.choices[0].message.content
